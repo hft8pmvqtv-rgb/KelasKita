@@ -1,0 +1,378 @@
+/* Reset dasar untuk menyempurnakan web */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom, #FFFFFF, #F5F5F5); /* Gradiasi putih ke abu-abu sangat lembut untuk kesan bersih */
+  color: #333; /* Warna teks gelap untuk kontras */
+  min-height: 100vh;
+}
+
+.main-header {
+  display: flex;
+  flex-direction: column; /* Header sekarang vertikal untuk mengakomodasi marquee */
+  padding: 15px 30px; /* Padding ditingkatkan agar lebih tinggi */
+  position: relative;
+  background-color: #1E90FF; /* Biru dodger yang lebih hidup */
+  color: #fff; /* Teks putih */
+  z-index: 10;
+  transition: all 0.3s ease; /* Transisi untuk animasi judul */
+}
+
+.title-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 10px; /* Space sebelum menu */
+}
+
+.title {
+  font-size: 2.5rem; /* Ukuran judul ditingkatkan */
+  font-weight: bold;
+  cursor: default;
+  transition: all 0.5s ease; /* Transisi untuk animasi */
+  letter-spacing: 0; /* Awal normal */
+  margin: 0;
+  color: #fff; /* Putih untuk kontras */
+}
+
+.subtitle {
+  font-size: 1rem; /* Teks kecil di bawah judul */
+  font-weight: normal;
+  margin: 5px 0 0 0;
+  opacity: 0.9;
+  color: #fff;
+}
+
+.main-header:hover .title {
+  letter-spacing: 5px; /* Huruf melebar saat hover header */
+  transform: scale(1.05); /* Sedikit membesar */
+}
+
+.menu {
+  position: relative;
+  background: rgba(255, 255, 255, 0.15); /* Lebih transparan untuk efek glass iPhone */
+  backdrop-filter: blur(20px); /* Blur lebih tinggi untuk glass iPhone */
+  -webkit-backdrop-filter: blur(20px); /* Untuk Safari */
+  border: 1px solid rgba(255, 255, 255, 0.3); /* Border lebih halus dan transparan */
+  border-radius: 15px; /* Rounded lebih besar untuk iPhone style */
+  padding: 12px; /* Padding sedikit lebih besar */
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2); /* Bayangan 3D: luar untuk depth, inset untuk highlight */
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 25px;
+  max-width: max-content;
+  flex-direction: row-reverse;
+  margin-left: auto; /* Mentokkan menu ke kanan */
+  margin-right: 4px; /* Space 4px dari tepi kanan */
+  margin-bottom: 10px; /* Space sebelum marquee */
+  transform: perspective(1000px) rotateX(5deg); /* Efek 3D sedikit miring */
+  transition: all 0.3s ease; /* Transisi untuk efek 3D */
+}
+
+.menu:hover {
+  transform: perspective(1000px) rotateX(0deg) scale(1.02); /* Efek 3D lebih datar dan sedikit membesar saat hover */
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3); /* Bayangan 3D lebih dramatis */
+}
+
+.menu ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  padding: 0;
+  margin: 0;
+  flex-direction: row-reverse;
+}
+
+.menu li {
+  margin: 0;
+}
+
+.menu a {
+  text-decoration: none;
+  color: #fff; /* Teks putih untuk menu */
+  font-weight: 600;
+  font-size: 20px; /* Ukuran font menu ditingkatkan agar sesuai header */
+  padding: 12px 15px; /* Padding ditingkatkan agar lebih tinggi */
+  display: block;
+  transition: all 0.4s ease; /* Transisi lebih smooth */
+  border-radius: 8px; /* Rounded lebih halus */
+  white-space: nowrap;
+  position: relative;
+  transform: translateZ(10px); /* Efek 3D untuk link */
+}
+
+.menu a:hover {
+  color: #fff; /* Warna tulisan putih saat hover */
+  background-color: rgba(0, 191, 255, 0.3); /* Background biru transparan untuk kontras */
+  padding-left: 20px; /* Padding left ditingkatkan */
+  /* Hover full dari atas sampai bawah teks */
+  height: 100%;
+  display: flex;
+  align-items: center;
+  transform: translateZ(20px) scale(1.05); /* Efek 3D lebih maju dan membesar */
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2); /* Bayangan 3D untuk link */
+}
+
+/* Marquee/teks berjalan sekarang bagian dari header */
+.running-text {
+  background-color: #1E90FF; /* Sama dengan header untuk integrasi */
+  color: #fff;
+  padding: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 0 0 10px 10px; /* Rounded bottom untuk aesthetic */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Bayangan aesthetic untuk memisahkan header dan content */
+}
+
+/* Konten utama dengan grid */
+.content {
+  padding: 40px 20px 20px 20px;
+  text-align: start;
+  color: #333; /* Tema gelap untuk teks */
+  position: relative;
+}
+
+.grid-container {
+  display: flex;
+  flex-direction: column; /* Semua grid ke bawah dalam satu kolom */
+  gap: 20px;
+}
+
+.grid-item {
+  background: rgba(255, 255, 255, 0.95); /* Background putih lebih opaque */
+  backdrop-filter: blur(10px); /* Efek blur seperti iPhone */
+  border: 1px solid rgba(30, 144, 255, 0.5); /* Border biru dodger yang lebih hidup */
+  border-radius: 10px;
+  padding: 20px;
+  text-align: left; /* Teks rata kiri untuk penjelasan */
+  color: #333;
+  font-size: 1.2rem;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2); /* Bayangan aesthetic dan elegan untuk semua grid */
+}
+
+.grid-item h2, .grid-item h3 {
+  margin-bottom: 10px;
+  color: #00BFFF; /* Judul biru deep sky yang lebih hidup */
+}
+
+.grid-item p {
+  line-height: 1.6;
+}
+
+/* Ukuran konten sesuai materi */
+.large {
+  min-height: 150px; /* Konten 1 lebih besar */
+}
+
+.medium {
+  min-height: 120px; /* Konten 2,3,4,5,6 sedang */
+}
+
+/* Grid 1,4,5,6: Full width (dari kiri sampai kanan) */
+.full-width {
+  width: 100%;
+}
+
+/* Container khusus untuk grid 2 & 3 dengan kotak di kanan */
+.special-row {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start; /* Agar kotak sejajar dengan grid */
+}
+
+.special-grids {
+  display: flex;
+  flex-direction: column; /* Grid 2 & 3 ke bawah */
+  gap: 20px;
+  flex: 3; /* 75% ruang untuk grid 2 & 3 */
+}
+
+.special {
+  flex: 1; /* Setiap grid special mengisi ruangnya */
+}
+
+/* Kotak di kanan untuk grid 2 & 3, diperpanjang untuk menyesuaikan keduanya */
+.right-box {
+  flex: 1; /* 25% ruang untuk kotak */
+  background: rgba(255, 255, 255, 0.95); /* Background putih lebih opaque */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(30, 144, 255, 0.5); /* Border biru dodger yang lebih hidup */
+  border-radius: 10px;
+  padding: 20px;
+  text-align: left; /* Teks rata kiri */
+  color: #333;
+  font-size: 1rem;
+  /* Tinggi diperpanjang untuk menyesuaikan grid 2 & 3 */
+  min-height: calc(120px * 2 + 20px); /* Sesuaikan dengan tinggi 2 grid + gap */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2); /* Bayangan aesthetic dan elegan */
+}
+
+.right-box h4 {
+  margin-bottom: 10px;
+  color: #00BFFF; /* Judul biru deep sky yang lebih hidup */
+}
+
+.right-box p {
+  line-height: 1.6;
+}
+
+/* Responsivitas untuk layar kecil */
+@media (max-width: 768px) {
+  .special-row {
+    flex-direction: column; /* Di mobile, special-grids & kotak ke bawah */
+  }
+  .special-grids {
+    flex-direction: column;
+  }
+  .right-box {
+    min-height: auto; /* Reset tinggi di mobile */
+  }
+}
+
+/* Space untuk footer */
+.footer-space {
+  height: 30px; /* Space beberapa px, bisa disesuaikan */
+}
+
+/* Footer */
+.footer {
+  background-color: #1E90FF; /* Biru dodger yang lebih hidup */
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+/* Gaya khusus untuk About (creators) */
+.creators {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.creator-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.creator-slot input {
+  padding: 10px;
+  border: 1px solid rgba(30, 144, 255, 0.5); /* Border biru dodger yang lebih hidup */
+  border-radius: 5px;
+  font-size: 1.2rem; /* Lebih besar untuk nama */
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* Gaya khusus untuk Testimony */
+#testimony-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+#testimony-input {
+  padding: 10px;
+  border: 1px solid rgba(30, 144, 255, 0.5); /* Border biru dodger yang lebih hidup */
+  border-radius: 5px;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  resize: vertical;
+}
+
+#testimony-form input {
+  padding: 10px;
+  border: 1px solid rgba(30, 144, 255, 0.5); /* Border biru dodger yang lebih hidup */
+  border-radius: 5px;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+#testimony-form button {
+  padding: 10px;
+  background-color: #00BFFF; /* Biru deep sky yang lebih hidup */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s;
+}
+
+#testimony-form button:hover {
+  background-color: #4169E1; /* Hover royal blue */
+}
+
+.testimony-marquee {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.testimony-row {
+  display: flex;
+  gap: 10px;
+  animation: scroll 20s linear infinite;
+}
+
+.testimony-item {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(30, 144, 255, 0.5); /* Border biru dodger yang lebih hidup */
+  border-radius: 10px;
+  padding: 15px;
+  min-width: 200px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2); /* Bayangan aesthetic dan elegan */
+  font-size: 0.9rem;
+}
+
+@keyframes scroll {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Gaya khusus untuk Contacts */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-form input, .contact-form textarea {
+  padding: 10px;
+  border: 1px solid rgba(30, 144, 255, 0.5); /* Border biru dodger yang lebih hidup */
+  border-radius: 5px;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.contact-form button {
+  padding: 10px;
+  background-color: #00BFFF; /* Biru deep sky yang lebih hidup */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s;
+}
+
+.contact-form button:hover {
+  background-color: #4169E1; /* Hover royal blue */
+}

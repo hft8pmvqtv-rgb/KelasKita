@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KelasKita - Testimony</title>
+  <link rel="stylesheet" href="web.css" />
+</head>
+<body>
+<header class="main-header">
+    <div class="title-container">
+        <h1 class="title">KelasKita</h1>
+        <p class="subtitle">Ruang belajar bareng teman dari seluruh Indonesia</p>
+    </div>
+    <div class="menu">
+        <ul>
+            <li><a href="hall1.html">Home</a></li>
+            <li><a href="hall2.html">Materi Putus Sekolah</a></li>
+            <li><a href="hall3.html">About</a></li>
+            <li><a href="hall4.html">Contacts</a></li>
+            <li><a href="hall5.html">Testimony</a></li>
+        </ul>
+    </div>
+    <marquee class="running-text" behavior="scroll" direction="left" scrollamount="5">
+       Selamat datang di KelasKita! Mari belajar bersama untuk masa depan yang lebih baik. Web ini dibuat oleh Kelompok 12 XI-A2.3 untuk membantu anak-anak putus sekolah melanjutkan pendidikan. 
+    </marquee>
+</header>
+
+<main class="content">
+  <div class="grid-container">
+    <div class="grid-item full-width large">
+      <h2>Testimony</h2>
+      <p>Bagikan pengalamanmu tentang KelasKita! Tulis testimony, nama, kelas, dan asal sekolahmu di bawah ini. Testimony akan muncul di grid berjalan di bawah.</p>
+      <form id="testimony-form">
+        <input type="text" id="name-input" placeholder="Nama" required>
+        <input type="text" id="class-input" placeholder="Kelas" required>
+        <input type="text" id="school-input" placeholder="Asal Sekolah" required>
+        <textarea id="testimony-input" placeholder="Tulis testimony tentang web ini..." rows="3" required></textarea>
+        <button type="submit">Kirim</button>
+      </form>
+      <div id="testimony-grid" class="testimony-marquee">
+        <!-- Testimony akan ditampilkan di sini -->
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="footer-space"></div>
+<footer class="footer">
+  © 2025 Kelompok 12 | XI-A2.3
+</footer>
+
+<script>
+  let testimonies = JSON.parse(localStorage.getItem('testimonies')) || [];
+  const maxPerRow = 20;
+  const maxRows = 6;
+
+  function updateGrid() {
+    const grid = document.getElementById('testimony-grid');
+    grid.innerHTML = '';
+    let rowCount = 0;
+    let currentRow = document.createElement('div');
+    currentRow.className = 'testimony-row';
+    grid.appendChild(currentRow);
+
+    testimonies.forEach((testimony, index) => {
+      if (index % maxPerRow === 0 && index !== 0 && rowCount < maxRows) {
+        rowCount++;
+        currentRow = document.createElement('div');
+        currentRow.className = 'testimony-row';
+        grid.appendChild(currentRow);
+      }
+      const item = document.createElement('div');
+      item.className = 'testimony-item';
+      item.innerHTML = `<strong>${testimony.name}</strong> (${testimony.className}, ${testimony.school})<br>${testimony.testimony}`;
+      currentRow.appendChild(item);
+    });
+  }
+
+  // Fungsi untuk cek kode admin di semua field
+  function checkAdminCode() {
+    const testimonyValue = document.getElementById('testimony-input').value.trim().toLowerCase();
+    const nameValue = document.getElementById('name-input').value.trim().toLowerCase();
+    const classValue = document.getElementById('class-input').value.trim().toLowerCase();
+    const schoolValue = document.getElementById('school-input').value.trim().toLowerCase();
+    const resetButton = document.getElementById('reset-button');
+
+  // Event listener untuk cek input di semua field
+  document.getElementById('testimony-input').addEventListener('input', checkAdminCode);
+  document.getElementById('name-input').addEventListener('input', checkAdminCode);
+  document.getElementById('class-input').addEventListener('input', checkAdminCode);
+  document.getElementById('school-input').addEventListener('input', checkAdminCode);
+
+  document.getElementById('testimony-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const testimony = document.getElementById('testimony-input').value;
+    const name = document.getElementById('name-input').value;
+    const className = document.getElementById('class-input').value;
+    const school = document.getElementById('school-input').value;
+    if (testimony && name && className && school) {
+      testimonies.push({ testimony, name, className, school });
+      localStorage.setItem('testimonies', JSON.stringify(testimonies));
+      updateGrid();
+      document.getElementById('testimony-input').value = '';
+      document.getElementById('name-input').value = '';
+      document.getElementById('class-input').value = '';
+      document.getElementById('school-input').value = '';
+      checkAdminCode(); // Reset cek setelah submit
+    }
+  });
+  }
+
+  // Event listener untuk tombol reset
+  document.getElementById('reset-button').addEventListener('click', function() {
+    if (confirm('Apakah kamu yakin ingin menghapus semua testimony?')) {
+      testimonies = [];
+      localStorage.removeItem('testimonies');
+      updateGrid();
+      document.getElementById('reset-button').style.display = 'none'; // Sembunyikan lagi setelah reset
+    }
+  });
+
+  updateGrid(); // Load existing testimonies on page load
+</script>
+</body>
+</html>
